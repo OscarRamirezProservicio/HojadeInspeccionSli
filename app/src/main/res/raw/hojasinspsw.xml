@@ -1,0 +1,3910 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx"
+    Version="4.0"
+    xmlns="http://docs.oasis-open.org/odata/ns/edm">
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMUNICATION',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include
+            Alias="Communication"
+            Namespace="com.sap.vocabularies.Communication.v1" />
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_PERSONALDATA',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include
+            Alias="PersonalData"
+            Namespace="com.sap.vocabularies.PersonalData.v1" />
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_ANALYTICS',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include
+            Alias="Analytics"
+            Namespace="com.sap.vocabularies.Analytics.v1" />
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include
+            Alias="SAP__common"
+            Namespace="com.sap.vocabularies.Common.v1" />
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_MEASURES',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include
+            Alias="SAP__measures"
+            Namespace="Org.OData.Measures.V1" />
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CORE',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include
+            Alias="SAP__core"
+            Namespace="Org.OData.Core.V1" />
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CAPABILITIES',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include
+            Alias="SAP__capabilities"
+            Namespace="Org.OData.Capabilities.V1" />
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_AGGREGATION',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include
+            Alias="SAP__aggregation"
+            Namespace="Org.OData.Aggregation.V1" />
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_VALIDATION',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include
+            Alias="SAP__validation"
+            Namespace="Org.OData.Validation.V1" />
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CODELIST',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include
+            Alias="SAP__CodeList"
+            Namespace="com.sap.vocabularies.CodeList.v1" />
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_UI',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include
+            Alias="SAP__UI"
+            Namespace="com.sap.vocabularies.UI.v1" />
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_HTML5',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include
+            Alias="SAP__HTML5"
+            Namespace="com.sap.vocabularies.HTML5.v1" />
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_PDF',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include
+            Alias="SAP__PDF"
+            Namespace="com.sap.vocabularies.PDF.v1" />
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_SESSION',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include
+            Alias="SAP__session"
+            Namespace="com.sap.vocabularies.Session.v1" />
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_HIERARCHY',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include
+            Alias="SAP__hierarchy"
+            Namespace="com.sap.vocabularies.Hierarchy.v1" />
+    </edmx:Reference>
+    <edmx:DataServices>
+        <Schema
+            Alias="SAP__self"
+            Namespace="com.sap.gateway.srvd_a2x.zsrv_hojasinspeccion.v0001">
+            <Annotation
+                String="1.0.0"
+                Term="SAP__core.SchemaVersion" />
+            <EntityType Name="ComponentSupplierType">
+                <Key>
+                    <PropertyRef Name="ManufacturingOrder" />
+                    <PropertyRef Name="Reservation" />
+                    <PropertyRef Name="ReservationItem" />
+                </Key>
+                <Property
+                    MaxLength="12"
+                    Name="ManufacturingOrder"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="10"
+                    Name="Reservation"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="4"
+                    Name="ReservationItem"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="18"
+                    Name="Material"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="4"
+                    Name="ProductionPlant"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="3"
+                    Name="BaseUnit"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="10"
+                    Name="Supplier"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="220"
+                    Name="SupplierFullName"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <NavigationProperty
+                    Name="_ProductionOrder"
+                    Nullable="false"
+                    Partner="_CompSuppl"
+                    Type="com.sap.gateway.srvd_a2x.zsrv_hojasinspeccion.v0001.OrdenProduccionType">
+                    <ReferentialConstraint
+                        Property="ManufacturingOrder"
+                        ReferencedProperty="ManufacturingOrder" />
+                </NavigationProperty>
+            </EntityType>
+            <EntityType Name="ProductNoConformeType">
+                <Key>
+                    <PropertyRef Name="IdPnc" />
+                </Key>
+                <Property
+                    MaxLength="10"
+                    Name="IdPnc"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="10"
+                    Name="IdInspeccion"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="30"
+                    Name="Agrupacion"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="30"
+                    Name="CodigoProducto"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    Name="CantidadNoConforme"
+                    Nullable="false"
+                    Precision="15"
+                    Scale="3"
+                    Type="Edm.Decimal" />
+                <Property
+                    Name="KilosNoConforme"
+                    Nullable="false"
+                    Precision="15"
+                    Scale="3"
+                    Type="Edm.Decimal" />
+                <Property
+                    MaxLength="12"
+                    Name="CreatedBy"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    Name="CreatedOn"
+                    Precision="7"
+                    Type="Edm.DateTimeOffset" />
+                <Property
+                    MaxLength="12"
+                    Name="ChangedBy"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    Name="ChangedOn"
+                    Precision="7"
+                    Type="Edm.DateTimeOffset" />
+                <NavigationProperty
+                    Name="_HojaInspeccion"
+                    Nullable="false"
+                    Partner="_NoConforme"
+                    Type="com.sap.gateway.srvd_a2x.zsrv_hojasinspeccion.v0001.HojasInspeccionType">
+                    <ReferentialConstraint
+                        Property="IdInspeccion"
+                        ReferencedProperty="IdInspeccion" />
+                </NavigationProperty>
+            </EntityType>
+            <EntityType Name="AnchoType">
+                <Key>
+                    <PropertyRef Name="IdMedicionAncho" />
+                </Key>
+                <Property
+                    MaxLength="10"
+                    Name="IdMedicionAncho"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="10"
+                    Name="IdInspeccion"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="20"
+                    Name="NumCinta"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    Name="ValorAncho"
+                    Nullable="false"
+                    Precision="10"
+                    Scale="2"
+                    Type="Edm.Decimal" />
+                <Property
+                    MaxLength="3"
+                    Name="AnchoUm"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="12"
+                    Name="CreatedBy"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    Name="CreatedOn"
+                    Precision="7"
+                    Type="Edm.DateTimeOffset" />
+                <Property
+                    MaxLength="12"
+                    Name="ChangedBy"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    Name="ChangedOn"
+                    Precision="7"
+                    Type="Edm.DateTimeOffset" />
+                <NavigationProperty
+                    Name="_HojaInspeccion"
+                    Nullable="false"
+                    Partner="_Ancho"
+                    Type="com.sap.gateway.srvd_a2x.zsrv_hojasinspeccion.v0001.HojasInspeccionType">
+                    <ReferentialConstraint
+                        Property="IdInspeccion"
+                        ReferencedProperty="IdInspeccion" />
+                </NavigationProperty>
+            </EntityType>
+            <EntityType Name="OrdenProduccionType">
+                <Key>
+                    <PropertyRef Name="ManufacturingOrder" />
+                </Key>
+                <Property
+                    MaxLength="12"
+                    Name="ManufacturingOrder"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="12"
+                    Name="ProductionOrder"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="40"
+                    Name="OrderDescription"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    Name="OrderHasLongText"
+                    Nullable="false"
+                    Type="Edm.Boolean" />
+                <Property
+                    MaxLength="2"
+                    Name="LongTextLanguageCode"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    Name="IsMarkedForDeletion"
+                    Nullable="false"
+                    Type="Edm.Boolean" />
+                <Property
+                    Name="IsCompletelyDelivered"
+                    Nullable="false"
+                    Type="Edm.Boolean" />
+                <Property
+                    Name="CreationDate"
+                    Type="Edm.Date" />
+                <Property
+                    Name="CreationTime"
+                    Nullable="false"
+                    Type="Edm.TimeOfDay" />
+                <Property
+                    MaxLength="12"
+                    Name="CreatedByUser"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    Name="LastChangeDate"
+                    Type="Edm.Date" />
+                <Property
+                    Name="LastChangeTime"
+                    Nullable="false"
+                    Type="Edm.TimeOfDay" />
+                <Property
+                    MaxLength="12"
+                    Name="LastChangedByUser"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="18"
+                    Name="Product"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="4"
+                    Name="StorageLocation"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="10"
+                    Name="Batch"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="4"
+                    Name="OrderType"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="10"
+                    Name="OrderInternalID"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="12"
+                    Name="ReferenceOrder"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="12"
+                    Name="LeadingOrder"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="12"
+                    Name="SuperiorOrder"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="3"
+                    Name="Currency"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="4"
+                    Name="ProductionPlant"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="4"
+                    Name="PlanningPlant"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="3"
+                    Name="MRPController"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="3"
+                    Name="ProductionSupervisor"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="6"
+                    Name="ProductionSchedulingProfile"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="3"
+                    Name="ResponsiblePlannerGroup"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="4"
+                    Name="ProductionVersion"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="10"
+                    Name="SalesOrder"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="6"
+                    Name="SalesOrderItem"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="8"
+                    Name="WBSElementInternalID"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="10"
+                    Name="Reservation"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="10"
+                    Name="SettlementReservation"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="10"
+                    Name="PlannedOrder"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="12"
+                    Name="CapacityRequirement"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="12"
+                    Name="InspectionLot"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="12"
+                    Name="ChangeNumber"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="18"
+                    Name="BillOfOperationsMaterial"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="1"
+                    Name="BillOfOperationsType"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="8"
+                    Name="BillOfOperationsGroup"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="2"
+                    Name="BillOfOperationsVariant"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="8"
+                    Name="BOOInternalVersionCounter"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="1"
+                    Name="BillOfOperationsApplication"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="3"
+                    Name="BillOfOperationsUsage"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="4"
+                    Name="BillOfOperationsVersion"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    Name="BOOExplosionDate"
+                    Type="Edm.Date" />
+                <Property
+                    MaxLength="1"
+                    Name="BillOfMaterialCategory"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="8"
+                    Name="BillOfMaterialInternalID"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="2"
+                    Name="BillOfMaterialVariant"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="1"
+                    Name="BillOfMaterialVariantUsage"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="4"
+                    Name="BillOfMaterialVersion"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    Name="BOMExplosionDate"
+                    Type="Edm.Date" />
+                <Property
+                    MaxLength="4"
+                    Name="BusinessArea"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="4"
+                    Name="CompanyCode"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="4"
+                    Name="ControllingArea"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="10"
+                    Name="ProfitCenter"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="10"
+                    Name="CostCenter"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="10"
+                    Name="CostElement"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="6"
+                    Name="CostingSheet"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="10"
+                    Name="GLAccount"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="12"
+                    Name="ProductCostCollector"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="4"
+                    Name="ActualCostsCostingVariant"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="4"
+                    Name="PlannedCostsCostingVariant"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="2"
+                    Name="ControllingObjectClass"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="16"
+                    Name="FunctionalArea"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="1"
+                    Name="EventBasedPostingMethod"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    Name="PlannedStartDate"
+                    Type="Edm.Date" />
+                <Property
+                    Name="PlannedStartTime"
+                    Nullable="false"
+                    Type="Edm.TimeOfDay" />
+                <Property
+                    Name="PlannedEndDate"
+                    Type="Edm.Date" />
+                <Property
+                    Name="PlannedEndTime"
+                    Nullable="false"
+                    Type="Edm.TimeOfDay" />
+                <Property
+                    Name="PlannedReleaseDate"
+                    Type="Edm.Date" />
+                <Property
+                    Name="ScheduledBasicStartDate"
+                    Type="Edm.Date" />
+                <Property
+                    Name="ScheduledBasicStartTime"
+                    Nullable="false"
+                    Type="Edm.TimeOfDay" />
+                <Property
+                    Name="ScheduledBasicEndDate"
+                    Type="Edm.Date" />
+                <Property
+                    Name="ScheduledBasicEndTime"
+                    Nullable="false"
+                    Type="Edm.TimeOfDay" />
+                <Property
+                    Name="ScheduledReleaseDate"
+                    Type="Edm.Date" />
+                <Property
+                    Name="ActualStartDate"
+                    Type="Edm.Date" />
+                <Property
+                    Name="ActualStartTime"
+                    Nullable="false"
+                    Type="Edm.TimeOfDay" />
+                <Property
+                    Name="ActualEndDate"
+                    Type="Edm.Date" />
+                <Property
+                    Name="ActualReleasedDate"
+                    Type="Edm.Date" />
+                <Property
+                    Name="ConfirmedEndDate"
+                    Type="Edm.Date" />
+                <Property
+                    Name="ConfirmedEndTime"
+                    Nullable="false"
+                    Type="Edm.TimeOfDay" />
+                <Property
+                    Name="TechnicalCompletionDate"
+                    Type="Edm.Date" />
+                <Property
+                    Name="ActualDeliveryDate"
+                    Type="Edm.Date" />
+                <Property
+                    MaxLength="3"
+                    Name="ProductionUnit"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    Name="OrderPlannedTotalQty"
+                    Nullable="false"
+                    Precision="13"
+                    Scale="3"
+                    Type="Edm.Decimal" />
+                <Property
+                    Name="OrderPlannedScrapQty"
+                    Nullable="false"
+                    Precision="13"
+                    Scale="3"
+                    Type="Edm.Decimal" />
+                <Property
+                    Name="OrderConfirmedYieldQty"
+                    Nullable="false"
+                    Precision="13"
+                    Scale="3"
+                    Type="Edm.Decimal" />
+                <Property
+                    Name="OrderConfirmedScrapQty"
+                    Nullable="false"
+                    Precision="13"
+                    Scale="3"
+                    Type="Edm.Decimal" />
+                <Property
+                    Name="OrderConfirmedReworkQty"
+                    Nullable="false"
+                    Precision="13"
+                    Scale="3"
+                    Type="Edm.Decimal" />
+                <Property
+                    Name="ExpectedDeviationQuantity"
+                    Nullable="false"
+                    Precision="13"
+                    Scale="3"
+                    Type="Edm.Decimal" />
+                <Property
+                    Name="ActualDeliveredQuantity"
+                    Nullable="false"
+                    Precision="13"
+                    Scale="3"
+                    Type="Edm.Decimal" />
+                <Property
+                    MaxLength="2"
+                    Name="OrderCategory"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <NavigationProperty
+                    Name="_CompCharc"
+                    Partner="_ProductionOrder"
+                    Type="Collection(com.sap.gateway.srvd_a2x.zsrv_hojasinspeccion.v0001.ComponentCharacteristicsType)">
+                    <OnDelete Action="Cascade" />
+                </NavigationProperty>
+                <NavigationProperty
+                    Name="_CompSuppl"
+                    Partner="_ProductionOrder"
+                    Type="Collection(com.sap.gateway.srvd_a2x.zsrv_hojasinspeccion.v0001.ComponentSupplierType)">
+                    <OnDelete Action="Cascade" />
+                </NavigationProperty>
+                <NavigationProperty
+                    Name="_Statuses"
+                    Partner="_ProductionOrder"
+                    Type="Collection(com.sap.gateway.srvd_a2x.zsrv_hojasinspeccion.v0001.OrderStatusType)">
+                    <OnDelete Action="Cascade" />
+                </NavigationProperty>
+            </EntityType>
+            <EntityType Name="EspesorType">
+                <Key>
+                    <PropertyRef Name="IdMedicionEspesor" />
+                </Key>
+                <Property
+                    MaxLength="10"
+                    Name="IdMedicionEspesor"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="10"
+                    Name="IdInspeccion"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="20"
+                    Name="PuntoMedicion"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="2"
+                    Name="Intento"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    Name="ValorMedido"
+                    Nullable="false"
+                    Precision="10"
+                    Scale="3"
+                    Type="Edm.Decimal" />
+                <Property
+                    MaxLength="12"
+                    Name="CreatedBy"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    Name="CreatedOn"
+                    Precision="7"
+                    Type="Edm.DateTimeOffset" />
+                <Property
+                    MaxLength="12"
+                    Name="ChangedBy"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    Name="ChangedOn"
+                    Precision="7"
+                    Type="Edm.DateTimeOffset" />
+                <NavigationProperty
+                    Name="_HojaInspeccion"
+                    Nullable="false"
+                    Partner="_Espesor"
+                    Type="com.sap.gateway.srvd_a2x.zsrv_hojasinspeccion.v0001.HojasInspeccionType">
+                    <ReferentialConstraint
+                        Property="IdInspeccion"
+                        ReferencedProperty="IdInspeccion" />
+                </NavigationProperty>
+            </EntityType>
+            <EntityType Name="HojasInspeccionType">
+                <Key>
+                    <PropertyRef Name="IdInspeccion" />
+                </Key>
+                <Property
+                    MaxLength="10"
+                    Name="IdInspeccion"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="20"
+                    Name="EstadoFinal"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="1"
+                    Name="Turno"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="30"
+                    Name="Equipo"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="4"
+                    Name="NCambio"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    Name="ClaroHorizontal"
+                    Nullable="false"
+                    Precision="5"
+                    Scale="2"
+                    Type="Edm.Decimal" />
+                <Property
+                    MaxLength="255"
+                    Name="ComentariosFinal"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="12"
+                    Name="LastChangedBy"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    Name="LastChangedOn"
+                    Precision="7"
+                    Type="Edm.DateTimeOffset" />
+                <Property
+                    MaxLength="12"
+                    Name="CreatedBy"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    Name="CreatedOn"
+                    Precision="7"
+                    Type="Edm.DateTimeOffset" />
+                <Property
+                    MaxLength="12"
+                    Name="CurrentUser"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    Name="SAP__Messages"
+                    Nullable="false"
+                    Type="Collection(com.sap.gateway.srvd_a2x.zsrv_hojasinspeccion.v0001.SAP__Message)" />
+                <NavigationProperty
+                    Name="_Ancho"
+                    Partner="_HojaInspeccion"
+                    Type="Collection(com.sap.gateway.srvd_a2x.zsrv_hojasinspeccion.v0001.AnchoType)">
+                    <OnDelete Action="Cascade" />
+                </NavigationProperty>
+                <NavigationProperty
+                    Name="_Defecto"
+                    Partner="_HojaInspeccion"
+                    Type="Collection(com.sap.gateway.srvd_a2x.zsrv_hojasinspeccion.v0001.DefectoType)">
+                    <OnDelete Action="Cascade" />
+                </NavigationProperty>
+                <NavigationProperty
+                    Name="_Desviacion"
+                    Partner="_HojaInspeccion"
+                    Type="Collection(com.sap.gateway.srvd_a2x.zsrv_hojasinspeccion.v0001.DesviacionType)">
+                    <OnDelete Action="Cascade" />
+                </NavigationProperty>
+                <NavigationProperty
+                    Name="_Empaque"
+                    Partner="_HojaInspeccion"
+                    Type="Collection(com.sap.gateway.srvd_a2x.zsrv_hojasinspeccion.v0001.EmpaqueType)">
+                    <OnDelete Action="Cascade" />
+                </NavigationProperty>
+                <NavigationProperty
+                    Name="_Espesor"
+                    Partner="_HojaInspeccion"
+                    Type="Collection(com.sap.gateway.srvd_a2x.zsrv_hojasinspeccion.v0001.EspesorType)">
+                    <OnDelete Action="Cascade" />
+                </NavigationProperty>
+                <NavigationProperty
+                    Name="_NoConforme"
+                    Partner="_HojaInspeccion"
+                    Type="Collection(com.sap.gateway.srvd_a2x.zsrv_hojasinspeccion.v0001.ProductNoConformeType)">
+                    <OnDelete Action="Cascade" />
+                </NavigationProperty>
+                <NavigationProperty
+                    Name="_Peso"
+                    Partner="_HojaInspeccion"
+                    Type="Collection(com.sap.gateway.srvd_a2x.zsrv_hojasinspeccion.v0001.PesoType)">
+                    <OnDelete Action="Cascade" />
+                </NavigationProperty>
+            </EntityType>
+            <EntityType Name="OrderStatusType">
+                <Key>
+                    <PropertyRef Name="ManufacturingOrder" />
+                </Key>
+                <Property
+                    MaxLength="12"
+                    Name="ManufacturingOrder"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="5"
+                    Name="StatusCode"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="4"
+                    Name="ShortName"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="22"
+                    Name="StatusObject"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="8"
+                    Name="StatusProfile"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    Name="IsUserStatus"
+                    Nullable="false"
+                    Type="Edm.Boolean" />
+                <Property
+                    Name="StatusIsActive"
+                    Nullable="false"
+                    Type="Edm.Boolean" />
+                <Property
+                    MaxLength="1"
+                    Name="StatusIsInactive"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="2"
+                    Name="ManufacturingOrderCategory"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <NavigationProperty
+                    Name="_ProductionOrder"
+                    Nullable="false"
+                    Partner="_Statuses"
+                    Type="com.sap.gateway.srvd_a2x.zsrv_hojasinspeccion.v0001.OrdenProduccionType">
+                    <ReferentialConstraint
+                        Property="ManufacturingOrder"
+                        ReferencedProperty="ManufacturingOrder" />
+                </NavigationProperty>
+            </EntityType>
+            <EntityType Name="PesoType">
+                <Key>
+                    <PropertyRef Name="IdMedicionPeso" />
+                </Key>
+                <Property
+                    MaxLength="10"
+                    Name="IdMedicionPeso"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="10"
+                    Name="IdInspeccion"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="20"
+                    Name="NumCinta"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    Name="Peso"
+                    Nullable="false"
+                    Precision="15"
+                    Scale="3"
+                    Type="Edm.Decimal" />
+                <Property
+                    MaxLength="12"
+                    Name="CreatedBy"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    Name="CreatedOn"
+                    Precision="7"
+                    Type="Edm.DateTimeOffset" />
+                <Property
+                    MaxLength="12"
+                    Name="ChangedBy"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    Name="ChangedOn"
+                    Precision="7"
+                    Type="Edm.DateTimeOffset" />
+                <NavigationProperty
+                    Name="_HojaInspeccion"
+                    Nullable="false"
+                    Partner="_Peso"
+                    Type="com.sap.gateway.srvd_a2x.zsrv_hojasinspeccion.v0001.HojasInspeccionType">
+                    <ReferentialConstraint
+                        Property="IdInspeccion"
+                        ReferencedProperty="IdInspeccion" />
+                </NavigationProperty>
+            </EntityType>
+            <EntityType Name="ComponentCharacteristicsType">
+                <Key>
+                    <PropertyRef Name="ManufacturingOrder" />
+                    <PropertyRef Name="ReservationItem" />
+                    <PropertyRef Name="Characteristic" />
+                </Key>
+                <Property
+                    MaxLength="12"
+                    Name="ManufacturingOrder"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="4"
+                    Name="ReservationItem"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="30"
+                    Name="Characteristic"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="18"
+                    Name="Material"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="10"
+                    Name="Batch"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="4"
+                    Name="Plant"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="18"
+                    Name="Class"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="30"
+                    Name="CharcDescription"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="18"
+                    Name="ClfnObjectInternalID"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="10"
+                    Name="ClassInternalID"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="10"
+                    Name="CharcInternalID"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    Name="CharcToDecimalValue"
+                    Nullable="false"
+                    Precision="31"
+                    Scale="2"
+                    Type="Edm.Decimal" />
+                <NavigationProperty
+                    Name="_ProductionOrder"
+                    Nullable="false"
+                    Partner="_CompCharc"
+                    Type="com.sap.gateway.srvd_a2x.zsrv_hojasinspeccion.v0001.OrdenProduccionType">
+                    <ReferentialConstraint
+                        Property="ManufacturingOrder"
+                        ReferencedProperty="ManufacturingOrder" />
+                </NavigationProperty>
+            </EntityType>
+            <EntityType Name="EmpaqueType">
+                <Key>
+                    <PropertyRef Name="IdEmpaque" />
+                </Key>
+                <Property
+                    MaxLength="10"
+                    Name="IdEmpaque"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="10"
+                    Name="IdInspeccion"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    Name="Vci"
+                    Nullable="false"
+                    Type="Edm.Boolean" />
+                <Property
+                    Name="PesoPaquete"
+                    Nullable="false"
+                    Precision="15"
+                    Scale="3"
+                    Type="Edm.Decimal" />
+                <Property
+                    MaxLength="4"
+                    Name="CantidadTarima"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="20"
+                    Name="Tarima"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    Name="OjoHorizontal"
+                    Nullable="false"
+                    Precision="10"
+                    Scale="2"
+                    Type="Edm.Decimal" />
+                <Property
+                    Name="OjoCielo"
+                    Nullable="false"
+                    Precision="10"
+                    Scale="2"
+                    Type="Edm.Decimal" />
+                <Property
+                    MaxLength="12"
+                    Name="CreatedBy"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    Name="CreatedOn"
+                    Precision="7"
+                    Type="Edm.DateTimeOffset" />
+                <Property
+                    MaxLength="12"
+                    Name="ChangedBy"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    Name="ChangedOn"
+                    Precision="7"
+                    Type="Edm.DateTimeOffset" />
+                <NavigationProperty
+                    Name="_HojaInspeccion"
+                    Nullable="false"
+                    Partner="_Empaque"
+                    Type="com.sap.gateway.srvd_a2x.zsrv_hojasinspeccion.v0001.HojasInspeccionType">
+                    <ReferentialConstraint
+                        Property="IdInspeccion"
+                        ReferencedProperty="IdInspeccion" />
+                </NavigationProperty>
+            </EntityType>
+            <EntityType Name="DesviacionType">
+                <Key>
+                    <PropertyRef Name="IdDesviacion" />
+                </Key>
+                <Property
+                    MaxLength="10"
+                    Name="IdDesviacion"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="10"
+                    Name="IdInspeccion"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    Name="Aceptada"
+                    Nullable="false"
+                    Type="Edm.Boolean" />
+                <Property
+                    MaxLength="40"
+                    Name="AceptadaPor"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="12"
+                    Name="CreatedBy"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    Name="CreatedOn"
+                    Precision="7"
+                    Type="Edm.DateTimeOffset" />
+                <Property
+                    MaxLength="12"
+                    Name="ChangedBy"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    Name="ChangedOn"
+                    Precision="7"
+                    Type="Edm.DateTimeOffset" />
+                <NavigationProperty
+                    Name="_HojaInspeccion"
+                    Nullable="false"
+                    Partner="_Desviacion"
+                    Type="com.sap.gateway.srvd_a2x.zsrv_hojasinspeccion.v0001.HojasInspeccionType">
+                    <ReferentialConstraint
+                        Property="IdInspeccion"
+                        ReferencedProperty="IdInspeccion" />
+                </NavigationProperty>
+            </EntityType>
+            <EntityType Name="DefectoType">
+                <Key>
+                    <PropertyRef Name="IdDefecto" />
+                </Key>
+                <Property
+                    MaxLength="10"
+                    Name="IdDefecto"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="10"
+                    Name="IdInspeccion"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="40"
+                    Name="TipoDefecto"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    Name="Cantidad"
+                    Nullable="false"
+                    Precision="15"
+                    Scale="3"
+                    Type="Edm.Decimal" />
+                <Property
+                    MaxLength="255"
+                    Name="Observaciones"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    MaxLength="12"
+                    Name="CreatedBy"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    Name="CreatedOn"
+                    Precision="7"
+                    Type="Edm.DateTimeOffset" />
+                <Property
+                    MaxLength="12"
+                    Name="ChangedBy"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    Name="ChangedOn"
+                    Precision="7"
+                    Type="Edm.DateTimeOffset" />
+                <NavigationProperty
+                    Name="_HojaInspeccion"
+                    Nullable="false"
+                    Partner="_Defecto"
+                    Type="com.sap.gateway.srvd_a2x.zsrv_hojasinspeccion.v0001.HojasInspeccionType">
+                    <ReferentialConstraint
+                        Property="IdInspeccion"
+                        ReferencedProperty="IdInspeccion" />
+                </NavigationProperty>
+            </EntityType>
+            <ComplexType Name="SAP__Message">
+                <Property
+                    Name="code"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    Name="message"
+                    Nullable="false"
+                    Type="Edm.String" />
+                <Property
+                    Name="target"
+                    Type="Edm.String" />
+                <Property
+                    Name="additionalTargets"
+                    Nullable="false"
+                    Type="Collection(Edm.String)" />
+                <Property
+                    Name="transition"
+                    Nullable="false"
+                    Type="Edm.Boolean" />
+                <Property
+                    Name="numericSeverity"
+                    Nullable="false"
+                    Type="Edm.Byte" />
+                <Property
+                    Name="longtextUrl"
+                    Type="Edm.String" />
+            </ComplexType>
+            <EntityContainer Name="Container">
+                <EntitySet
+                    EntityType="com.sap.gateway.srvd_a2x.zsrv_hojasinspeccion.v0001.AnchoType"
+                    Name="Ancho">
+                    <NavigationPropertyBinding
+                        Path="_HojaInspeccion"
+                        Target="HojasInspeccion" />
+                </EntitySet>
+                <EntitySet
+                    EntityType="com.sap.gateway.srvd_a2x.zsrv_hojasinspeccion.v0001.ComponentCharacteristicsType"
+                    Name="ComponentCharacteristics">
+                    <NavigationPropertyBinding
+                        Path="_ProductionOrder"
+                        Target="OrdenProduccion" />
+                </EntitySet>
+                <EntitySet
+                    EntityType="com.sap.gateway.srvd_a2x.zsrv_hojasinspeccion.v0001.ComponentSupplierType"
+                    Name="ComponentSupplier">
+                    <NavigationPropertyBinding
+                        Path="_ProductionOrder"
+                        Target="OrdenProduccion" />
+                </EntitySet>
+                <EntitySet
+                    EntityType="com.sap.gateway.srvd_a2x.zsrv_hojasinspeccion.v0001.DefectoType"
+                    Name="Defecto">
+                    <NavigationPropertyBinding
+                        Path="_HojaInspeccion"
+                        Target="HojasInspeccion" />
+                </EntitySet>
+                <EntitySet
+                    EntityType="com.sap.gateway.srvd_a2x.zsrv_hojasinspeccion.v0001.DesviacionType"
+                    Name="Desviacion">
+                    <NavigationPropertyBinding
+                        Path="_HojaInspeccion"
+                        Target="HojasInspeccion" />
+                </EntitySet>
+                <EntitySet
+                    EntityType="com.sap.gateway.srvd_a2x.zsrv_hojasinspeccion.v0001.EmpaqueType"
+                    Name="Empaque">
+                    <NavigationPropertyBinding
+                        Path="_HojaInspeccion"
+                        Target="HojasInspeccion" />
+                </EntitySet>
+                <EntitySet
+                    EntityType="com.sap.gateway.srvd_a2x.zsrv_hojasinspeccion.v0001.EspesorType"
+                    Name="Espesor">
+                    <NavigationPropertyBinding
+                        Path="_HojaInspeccion"
+                        Target="HojasInspeccion" />
+                </EntitySet>
+                <EntitySet
+                    EntityType="com.sap.gateway.srvd_a2x.zsrv_hojasinspeccion.v0001.HojasInspeccionType"
+                    Name="HojasInspeccion">
+                    <NavigationPropertyBinding
+                        Path="_Ancho"
+                        Target="Ancho" />
+                    <NavigationPropertyBinding
+                        Path="_Defecto"
+                        Target="Defecto" />
+                    <NavigationPropertyBinding
+                        Path="_Desviacion"
+                        Target="Desviacion" />
+                    <NavigationPropertyBinding
+                        Path="_Empaque"
+                        Target="Empaque" />
+                    <NavigationPropertyBinding
+                        Path="_Espesor"
+                        Target="Espesor" />
+                    <NavigationPropertyBinding
+                        Path="_NoConforme"
+                        Target="ProductNoConforme" />
+                    <NavigationPropertyBinding
+                        Path="_Peso"
+                        Target="Peso" />
+                </EntitySet>
+                <EntitySet
+                    EntityType="com.sap.gateway.srvd_a2x.zsrv_hojasinspeccion.v0001.OrdenProduccionType"
+                    Name="OrdenProduccion">
+                    <NavigationPropertyBinding
+                        Path="_CompCharc"
+                        Target="ComponentCharacteristics" />
+                    <NavigationPropertyBinding
+                        Path="_CompSuppl"
+                        Target="ComponentSupplier" />
+                    <NavigationPropertyBinding
+                        Path="_Statuses"
+                        Target="OrderStatus" />
+                </EntitySet>
+                <EntitySet
+                    EntityType="com.sap.gateway.srvd_a2x.zsrv_hojasinspeccion.v0001.OrderStatusType"
+                    Name="OrderStatus">
+                    <NavigationPropertyBinding
+                        Path="_ProductionOrder"
+                        Target="OrdenProduccion" />
+                </EntitySet>
+                <EntitySet
+                    EntityType="com.sap.gateway.srvd_a2x.zsrv_hojasinspeccion.v0001.PesoType"
+                    Name="Peso">
+                    <NavigationPropertyBinding
+                        Path="_HojaInspeccion"
+                        Target="HojasInspeccion" />
+                </EntitySet>
+                <EntitySet
+                    EntityType="com.sap.gateway.srvd_a2x.zsrv_hojasinspeccion.v0001.ProductNoConformeType"
+                    Name="ProductNoConforme">
+                    <NavigationPropertyBinding
+                        Path="_HojaInspeccion"
+                        Target="HojasInspeccion" />
+                </EntitySet>
+            </EntityContainer>
+            <Annotations Target="SAP__self.ComponentSupplierType/ManufacturingOrder">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Orden de producción"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Ord.prod."
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="ID de orden de producción"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.ComponentSupplierType/Reservation">
+                <Annotation Term="SAP__common.IsDigitSequence" />
+                <Annotation
+                    String="Reserva"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Nº reserva"
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Número de la reserva/las necesidades secundarias"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.ComponentSupplierType/ReservationItem">
+                <Annotation Term="SAP__common.IsDigitSequence" />
+                <Annotation
+                    String="Posición de reserva"
+                    Term="SAP__common.Label" />
+            </Annotations>
+            <Annotations Target="SAP__self.ComponentSupplierType/Material">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Material"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Número de material"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.ComponentSupplierType/ProductionPlant">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Centro de producción"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="CePr"
+                    Term="SAP__common.Heading" />
+            </Annotations>
+            <Annotations Target="SAP__self.ComponentSupplierType/BaseUnit">
+                <Annotation Term="SAP__common.IsUnit" />
+                <Annotation
+                    String="Unidad medida base"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="UMB"
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Unidad de medida base"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.ComponentSupplierType/Supplier">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Proveedor"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Número de cuenta del proveedor"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.ComponentSupplierType/SupplierFullName">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Nombre del proveedor"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Nombre completo del proveedor"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.ComponentSupplierType">
+                <Annotation
+                    String="Proyección para ZI_PRODORD_COMP_SUPPL"
+                    Term="SAP__common.Label" />
+            </Annotations>
+            <Annotations Target="SAP__self.Container/ComponentSupplier">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue
+                            Bool="false"
+                            Property="Searchable" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue
+                            Bool="false"
+                            Property="Insertable" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue
+                            Bool="false"
+                            Property="Deletable" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue
+                            Bool="false"
+                            Property="Updatable" />
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue
+                                    Bool="true"
+                                    Property="SelectSupported" />
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__core.OptimisticConcurrency">
+                    <Collection />
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.Container">
+                <Annotation Term="SAP__CodeList.UnitsOfMeasure">
+                    <Record>
+                        <PropertyValue
+                            Property="Url"
+                            String="../../../../default/iwbep/common/0001/$metadata" />
+                        <PropertyValue
+                            Property="CollectionPath"
+                            String="UnitsOfMeasure" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__CodeList.CurrencyCodes">
+                    <Record>
+                        <PropertyValue
+                            Property="Url"
+                            String="../../../../default/iwbep/common/0001/$metadata" />
+                        <PropertyValue
+                            Property="CollectionPath"
+                            String="Currencies" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__aggregation.ApplySupported">
+                    <Record>
+                        <PropertyValue Property="Transformations">
+                            <Collection>
+                                <String>aggregate</String>
+                                <String>groupby</String>
+                                <String>filter</String>
+                            </Collection>
+                        </PropertyValue>
+                        <PropertyValue
+                            EnumMember="SAP__aggregation.RollupType/None"
+                            Property="Rollup" />
+                    </Record>
+                </Annotation>
+                <Annotation
+                    Bool="true"
+                    Term="SAP__common.ApplyMultiUnitBehaviorForSortingAndFiltering" />
+                <Annotation Term="SAP__capabilities.FilterFunctions">
+                    <Collection>
+                        <String>eq</String>
+                        <String>ne</String>
+                        <String>gt</String>
+                        <String>ge</String>
+                        <String>lt</String>
+                        <String>le</String>
+                        <String>and</String>
+                        <String>or</String>
+                        <String>contains</String>
+                        <String>startswith</String>
+                        <String>endswith</String>
+                        <String>any</String>
+                        <String>all</String>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.SupportedFormats">
+                    <Collection>
+                        <String>application/json</String>
+                        <String>application/pdf</String>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__PDF.Features">
+                    <Record>
+                        <PropertyValue
+                            Property="DocumentDescriptionReference"
+                            String="../../../../default/iwbep/common/0001/$metadata" />
+                        <PropertyValue
+                            Property="DocumentDescriptionCollection"
+                            String="MyDocumentDescriptions" />
+                        <PropertyValue
+                            Bool="true"
+                            Property="ArchiveFormat" />
+                        <PropertyValue
+                            Bool="true"
+                            Property="Border" />
+                        <PropertyValue
+                            Bool="true"
+                            Property="CoverPage" />
+                        <PropertyValue
+                            Bool="true"
+                            Property="FitToPage" />
+                        <PropertyValue
+                            Bool="true"
+                            Property="FontName" />
+                        <PropertyValue
+                            Bool="true"
+                            Property="FontSize" />
+                        <PropertyValue
+                            Bool="true"
+                            Property="Margin" />
+                        <PropertyValue
+                            Bool="true"
+                            Property="Padding" />
+                        <PropertyValue
+                            Bool="true"
+                            Property="Signature" />
+                        <PropertyValue
+                            Bool="true"
+                            Property="HeaderFooter" />
+                        <PropertyValue
+                            Int="20000"
+                            Property="ResultSizeDefault" />
+                        <PropertyValue
+                            Int="20000"
+                            Property="ResultSizeMaximum" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.KeyAsSegmentSupported" />
+                <Annotation Term="SAP__capabilities.AsynchronousRequestsSupported" />
+            </Annotations>
+            <Annotations Target="SAP__self.ProductNoConformeType/IdPnc">
+                <Annotation Term="SAP__core.Computed" />
+                <Annotation Term="SAP__common.IsDigitSequence" />
+            </Annotations>
+            <Annotations Target="SAP__self.ProductNoConformeType/IdInspeccion">
+                <Annotation Term="SAP__core.Computed" />
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="ID Inspección"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="ID Inspeccion"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.ProductNoConformeType/CreatedBy">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Autor"
+                    Term="SAP__common.Label" />
+            </Annotations>
+            <Annotations Target="SAP__self.ProductNoConformeType/ChangedBy">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Autor modificación"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Aut.modif."
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Autor de la última modificación"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.ProductNoConformeType">
+                <Annotation
+                    String="PROYECCION PARA ZI_PRNOCONFORME"
+                    Term="SAP__common.Label" />
+            </Annotations>
+            <Annotations Target="SAP__self.Container/ProductNoConforme">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue
+                            Bool="false"
+                            Property="Searchable" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue
+                            Bool="false"
+                            Property="Insertable" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue
+                            Bool="false"
+                            Property="Deletable" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue
+                            Bool="false"
+                            Property="Updatable" />
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue
+                                    Bool="true"
+                                    Property="SelectSupported" />
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__core.OptimisticConcurrency">
+                    <Collection />
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.AnchoType/IdMedicionAncho">
+                <Annotation Term="SAP__core.Computed" />
+                <Annotation Term="SAP__common.IsDigitSequence" />
+            </Annotations>
+            <Annotations Target="SAP__self.AnchoType/IdInspeccion">
+                <Annotation Term="SAP__core.Computed" />
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="ID Inspección"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="ID Inspeccion"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.AnchoType/ValorAncho">
+                <Annotation
+                    Path="AnchoUm"
+                    Term="SAP__measures.Unit" />
+                <Annotation
+                    String="Medida"
+                    Term="SAP__common.Label" />
+            </Annotations>
+            <Annotations Target="SAP__self.AnchoType/AnchoUm">
+                <Annotation Term="SAP__common.IsUnit" />
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Unidad de medida"
+                    Term="SAP__common.Label" />
+            </Annotations>
+            <Annotations Target="SAP__self.AnchoType/CreatedBy">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Autor"
+                    Term="SAP__common.Label" />
+            </Annotations>
+            <Annotations Target="SAP__self.AnchoType/ChangedBy">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Autor modificación"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Aut.modif."
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Autor de la última modificación"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.AnchoType">
+                <Annotation
+                    String="PROYECCION PARA ZI_ANCHO"
+                    Term="SAP__common.Label" />
+            </Annotations>
+            <Annotations Target="SAP__self.Container/Ancho">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue
+                            Bool="false"
+                            Property="Searchable" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue
+                            Bool="false"
+                            Property="Insertable" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue
+                            Bool="false"
+                            Property="Deletable" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue
+                            Bool="false"
+                            Property="Updatable" />
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue
+                                    Bool="true"
+                                    Property="SelectSupported" />
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__core.OptimisticConcurrency">
+                    <Collection />
+                </Annotation>
+                <Annotation Term="SAP__capabilities.FilterRestrictions">
+                    <Record>
+                        <PropertyValue Property="FilterExpressionRestrictions">
+                            <Collection>
+                                <Record>
+                                    <PropertyValue
+                                        Property="Property"
+                                        PropertyPath="ValorAncho" />
+                                    <PropertyValue
+                                        Property="AllowedExpressions"
+                                        String="MultiValue" />
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/ManufacturingOrder">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Orden de producción"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Ord.prod."
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="ID de orden de producción"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/ProductionOrder">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Orden"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Número de orden"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/CreatedByUser">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Autor"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Nombre del autor"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/LastChangedByUser">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Modificado por"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Modif.por"
+                    Term="SAP__common.Heading" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/Product">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Producto"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Número de producto"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/StorageLocation">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Almacén"
+                    Term="SAP__common.Label" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/Batch">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Lote"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Número de lote"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/OrderType">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Clase de orden"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Cl."
+                    Term="SAP__common.Heading" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/OrderInternalID">
+                <Annotation Term="SAP__common.IsDigitSequence" />
+                <Annotation
+                    String="ID interno de orden"
+                    Term="SAP__common.Label" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/ReferenceOrder">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Orden de referencia"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Orden refer."
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Número de orden de referencia"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/LeadingOrder">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Orden principal"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Orden principal en el marco del tratamiento actual"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/SuperiorOrder">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Orden superior"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Número de la orden superior"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/Currency">
+                <Annotation Term="SAP__common.IsCurrency" />
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Moneda"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Mon."
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Moneda de orden"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/ProductionPlant">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Centro de producción"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="CePr"
+                    Term="SAP__common.Heading" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/PlanningPlant">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Centro planificación"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Centro de planificación para una orden"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/MRPController">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Planificador nec."
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Planificador de necesidades"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/ProductionSupervisor">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Supervisor de producción"
+                    Term="SAP__common.Label" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/ProductionSchedulingProfile">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Perfil de control de fabricación"
+                    Term="SAP__common.Label" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/ResponsiblePlannerGroup">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Grupo planif."
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="GrPlf"
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Grupo de planificación o departamento responsable"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/ProductionVersion">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Versión fabricación"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="VerF"
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Versión de fabricación"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/SalesOrder">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Pedido de cliente"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="NºPedClte"
+                    Term="SAP__common.Heading" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/SalesOrderItem">
+                <Annotation Term="SAP__common.IsDigitSequence" />
+                <Annotation
+                    String="Posición ped.clte."
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="PosPdC"
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Posición pedido de cliente"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/WBSElementInternalID">
+                <Annotation Term="SAP__common.IsDigitSequence" />
+                <Annotation
+                    String="ID interno de PEP"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Elem.PEP"
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Elemento PEP"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/Reservation">
+                <Annotation Term="SAP__common.IsDigitSequence" />
+                <Annotation
+                    String="Reserva"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Nº reserva"
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Número de la reserva/las necesidades secundarias"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/SettlementReservation">
+                <Annotation Term="SAP__common.IsDigitSequence" />
+                <Annotation
+                    String="Reserva de liquidación"
+                    Term="SAP__common.Label" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/PlannedOrder">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Orden planificada"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Ord.plan."
+                    Term="SAP__common.Heading" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/CapacityRequirement">
+                <Annotation Term="SAP__common.IsDigitSequence" />
+                <Annotation
+                    String="Necesidad capacidad"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="ID de necesidad de capacidad"
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="ID del registro de necesidades de capacidad"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/InspectionLot">
+                <Annotation Term="SAP__common.IsDigitSequence" />
+                <Annotation
+                    String="Lote de inspección"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Lote insp."
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Nº lote inspección"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/ChangeNumber">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Número modificación"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Nº modif."
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Número de modificación"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/BillOfOperationsMaterial">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Fact.mat.operación"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="FacMatOper"
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Factura de material de operación"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/BillOfOperationsType">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="ClLstOper"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="FacClaOper"
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Tipo de lista de operaciones"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/BillOfOperationsGroup">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Gr.lista operaciones"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="GrListOper"
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Grupo de lista de operaciones"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/BillOfOperationsVariant">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Variante lst.operac."
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="VarLstOper"
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Factura de variante de operación"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/BOOInternalVersionCounter">
+                <Annotation Term="SAP__common.IsDigitSequence" />
+                <Annotation
+                    String="Contador"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Contador interno"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/BillOfOperationsApplication">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Aplicación op."
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Apl.FacOp"
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Factura de aplicación de operaciones"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/BillOfOperationsUsage">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Util.lista operac."
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="UtLstOper"
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Factura de utilización de operación"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/BillOfOperationsVersion">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Versión hoja ruta"
+                    Term="SAP__common.Label" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/BillOfMaterialCategory">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="TpLstMat"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Código de categoría de lista de materiales"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/BillOfMaterialInternalID">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Lista de materiales"
+                    Term="SAP__common.Label" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/BillOfMaterialVariant">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="LMat alternativa"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="LMatAl"
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Lista de materiales alternativa"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/BillOfMaterialVariantUsage">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Utilización LMat"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="UtlLMat"
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Utilización de la lista de materiales"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/BillOfMaterialVersion">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Versión LMat"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Versión de lista de materiales"
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Versión de lista de materiales"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/BusinessArea">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="División"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Div."
+                    Term="SAP__common.Heading" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/CompanyCode">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Sociedad"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Soc."
+                    Term="SAP__common.Heading" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/ControllingArea">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Sociedad CO"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="SoCO"
+                    Term="SAP__common.Heading" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/ProfitCenter">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Centro de beneficio"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="CeBe"
+                    Term="SAP__common.Heading" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/CostCenter">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Centro de coste"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Ce.coste"
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Centro de coste para liquidación simple"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/CostElement">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Elemento de coste"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Clase de coste de liquidación"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/CostingSheet">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Esquema cálc.coste"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Esq.CC"
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Esquema de cálculo del coste"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/GLAccount">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Cuenta de mayor"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Cta.mayor"
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Cuenta de mayor para liquidación simple"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/ProductCostCollector">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Colector de costes"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Colec.costes"
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Colector costes p.proceso fabricación"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/ActualCostsCostingVariant">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="VarCálCos real"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="VCCR"
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Variante de cálculo de costes para costes reales"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/PlannedCostsCostingVariant">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Var.cálc.cost.plan"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="VCCP"
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Variante de cálculo de costes para costes plan"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/ControllingObjectClass">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Categoría de objeto de Controlling"
+                    Term="SAP__common.Label" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/FunctionalArea">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Área funcional"
+                    Term="SAP__common.Label" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/EventBasedPostingMethod">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Cont.bas.en eventos"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Contabilización basada en eventos"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/ProductionUnit">
+                <Annotation Term="SAP__common.IsUnit" />
+                <Annotation
+                    String="Unidad de producción"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="UdM"
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Unidad de medida de fabricación"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/OrderPlannedTotalQty">
+                <Annotation
+                    Path="ProductionUnit"
+                    Term="SAP__measures.Unit" />
+                <Annotation
+                    String="Cantidad total"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Cantidad total planificada de orden de producción"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/OrderPlannedScrapQty">
+                <Annotation
+                    Path="ProductionUnit"
+                    Term="SAP__measures.Unit" />
+                <Annotation
+                    String="Cantidad de rechazo"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Cantidad de rechazo planificada de orden de producción"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/OrderConfirmedYieldQty">
+                <Annotation
+                    Path="ProductionUnit"
+                    Term="SAP__measures.Unit" />
+                <Annotation
+                    String="Ctd.buena conf."
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Cantidad confirm."
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Cantidad buena confirmada de confirmación de pedido"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/OrderConfirmedScrapQty">
+                <Annotation
+                    Path="ProductionUnit"
+                    Term="SAP__measures.Unit" />
+                <Annotation
+                    String="Rechazo confirm."
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Cantidad de rechazo confirmada de confirmación de pedido"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/OrderConfirmedReworkQty">
+                <Annotation
+                    Path="ProductionUnit"
+                    Term="SAP__measures.Unit" />
+                <Annotation
+                    String="Ctd.trabajo repaso"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Ctd.tbjo.repaso"
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Cantidad total de tratamiento posterior notificada"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/ExpectedDeviationQuantity">
+                <Annotation
+                    Path="ProductionUnit"
+                    Term="SAP__measures.Unit" />
+                <Annotation
+                    String="Desviación prevista"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="EntrPrev défic/exc"
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Desviación de cantidad buena prevista"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/ActualDeliveredQuantity">
+                <Annotation
+                    Path="ProductionUnit"
+                    Term="SAP__measures.Unit" />
+                <Annotation
+                    String="Cantidad de entrada"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Cantidad de entrada de mercancías"
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Cantidad de entrada de mercancía para posición de orden"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/OrderCategory">
+                <Annotation Term="SAP__common.IsDigitSequence" />
+                <Annotation
+                    String="Tipo de orden"
+                    Term="SAP__common.Label" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/_CompCharc">
+                <Annotation Term="SAP__common.Composition" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/_CompSuppl">
+                <Annotation Term="SAP__common.Composition" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/_Statuses">
+                <Annotation Term="SAP__common.Composition" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType">
+                <Annotation
+                    String="PROYECCION PARA ZI_PRODUCTIONORDER_HI"
+                    Term="SAP__common.Label" />
+            </Annotations>
+            <Annotations Target="SAP__self.Container/OrdenProduccion">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue
+                            Bool="false"
+                            Property="Searchable" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue
+                            Bool="false"
+                            Property="Insertable" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue
+                            Bool="false"
+                            Property="Deletable" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue
+                            Bool="false"
+                            Property="Updatable" />
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue
+                                    Bool="true"
+                                    Property="SelectSupported" />
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__core.OptimisticConcurrency">
+                    <Collection />
+                </Annotation>
+                <Annotation Term="SAP__capabilities.FilterRestrictions">
+                    <Record>
+                        <PropertyValue Property="FilterExpressionRestrictions">
+                            <Collection>
+                                <Record>
+                                    <PropertyValue
+                                        Property="Property"
+                                        PropertyPath="OrderPlannedTotalQty" />
+                                    <PropertyValue
+                                        Property="AllowedExpressions"
+                                        String="MultiValue" />
+                                </Record>
+                                <Record>
+                                    <PropertyValue
+                                        Property="Property"
+                                        PropertyPath="OrderPlannedScrapQty" />
+                                    <PropertyValue
+                                        Property="AllowedExpressions"
+                                        String="MultiValue" />
+                                </Record>
+                                <Record>
+                                    <PropertyValue
+                                        Property="Property"
+                                        PropertyPath="OrderConfirmedYieldQty" />
+                                    <PropertyValue
+                                        Property="AllowedExpressions"
+                                        String="MultiValue" />
+                                </Record>
+                                <Record>
+                                    <PropertyValue
+                                        Property="Property"
+                                        PropertyPath="OrderConfirmedScrapQty" />
+                                    <PropertyValue
+                                        Property="AllowedExpressions"
+                                        String="MultiValue" />
+                                </Record>
+                                <Record>
+                                    <PropertyValue
+                                        Property="Property"
+                                        PropertyPath="OrderConfirmedReworkQty" />
+                                    <PropertyValue
+                                        Property="AllowedExpressions"
+                                        String="MultiValue" />
+                                </Record>
+                                <Record>
+                                    <PropertyValue
+                                        Property="Property"
+                                        PropertyPath="ExpectedDeviationQuantity" />
+                                    <PropertyValue
+                                        Property="AllowedExpressions"
+                                        String="MultiValue" />
+                                </Record>
+                                <Record>
+                                    <PropertyValue
+                                        Property="Property"
+                                        PropertyPath="ActualDeliveredQuantity" />
+                                    <PropertyValue
+                                        Property="AllowedExpressions"
+                                        String="MultiValue" />
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.EspesorType/IdMedicionEspesor">
+                <Annotation Term="SAP__core.Computed" />
+                <Annotation Term="SAP__common.IsDigitSequence" />
+            </Annotations>
+            <Annotations Target="SAP__self.EspesorType/IdInspeccion">
+                <Annotation Term="SAP__core.Computed" />
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="ID Inspección"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="ID Inspeccion"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.EspesorType/Intento">
+                <Annotation Term="SAP__common.IsDigitSequence" />
+            </Annotations>
+            <Annotations Target="SAP__self.EspesorType/CreatedBy">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Autor"
+                    Term="SAP__common.Label" />
+            </Annotations>
+            <Annotations Target="SAP__self.EspesorType/ChangedBy">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Autor modificación"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Aut.modif."
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Autor de la última modificación"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.EspesorType">
+                <Annotation
+                    String="PROYECCION PARA ZI_ESPESOR"
+                    Term="SAP__common.Label" />
+            </Annotations>
+            <Annotations Target="SAP__self.Container/Espesor">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue
+                            Bool="false"
+                            Property="Searchable" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue
+                            Bool="false"
+                            Property="Insertable" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue
+                            Bool="false"
+                            Property="Deletable" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue
+                            Bool="false"
+                            Property="Updatable" />
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue
+                                    Bool="true"
+                                    Property="SelectSupported" />
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__core.OptimisticConcurrency">
+                    <Collection />
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.HojasInspeccionType/IdInspeccion">
+                <Annotation Term="SAP__core.Immutable" />
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="ID Inspección"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="ID Inspeccion"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.HojasInspeccionType/Turno">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Turno"
+                    Term="SAP__common.Label" />
+            </Annotations>
+            <Annotations Target="SAP__self.HojasInspeccionType/NCambio">
+                <Annotation Term="SAP__common.IsDigitSequence" />
+            </Annotations>
+            <Annotations Target="SAP__self.HojasInspeccionType/LastChangedBy">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Autor modificación"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Aut.modif."
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Autor de la última modificación"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.HojasInspeccionType/CreatedBy">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Autor"
+                    Term="SAP__common.Label" />
+            </Annotations>
+            <Annotations Target="SAP__self.HojasInspeccionType/_Ancho">
+                <Annotation Term="SAP__common.Composition" />
+            </Annotations>
+            <Annotations Target="SAP__self.Container/HojasInspeccion">
+                <Annotation Term="SAP__capabilities.NavigationRestrictions">
+                    <Record>
+                        <PropertyValue Property="RestrictedProperties">
+                            <Collection>
+                                <Record>
+                                    <PropertyValue
+                                        NavigationPropertyPath="_Ancho"
+                                        Property="NavigationProperty" />
+                                    <PropertyValue Property="InsertRestrictions">
+                                        <Record>
+                                            <PropertyValue
+                                                Bool="true"
+                                                Property="Insertable" />
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                                <Record>
+                                    <PropertyValue
+                                        NavigationPropertyPath="_Defecto"
+                                        Property="NavigationProperty" />
+                                    <PropertyValue Property="InsertRestrictions">
+                                        <Record>
+                                            <PropertyValue
+                                                Bool="true"
+                                                Property="Insertable" />
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                                <Record>
+                                    <PropertyValue
+                                        NavigationPropertyPath="_Desviacion"
+                                        Property="NavigationProperty" />
+                                    <PropertyValue Property="InsertRestrictions">
+                                        <Record>
+                                            <PropertyValue
+                                                Bool="true"
+                                                Property="Insertable" />
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                                <Record>
+                                    <PropertyValue
+                                        NavigationPropertyPath="_Empaque"
+                                        Property="NavigationProperty" />
+                                    <PropertyValue Property="InsertRestrictions">
+                                        <Record>
+                                            <PropertyValue
+                                                Bool="true"
+                                                Property="Insertable" />
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                                <Record>
+                                    <PropertyValue
+                                        NavigationPropertyPath="_Espesor"
+                                        Property="NavigationProperty" />
+                                    <PropertyValue Property="InsertRestrictions">
+                                        <Record>
+                                            <PropertyValue
+                                                Bool="true"
+                                                Property="Insertable" />
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                                <Record>
+                                    <PropertyValue
+                                        NavigationPropertyPath="_NoConforme"
+                                        Property="NavigationProperty" />
+                                    <PropertyValue Property="InsertRestrictions">
+                                        <Record>
+                                            <PropertyValue
+                                                Bool="true"
+                                                Property="Insertable" />
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                                <Record>
+                                    <PropertyValue
+                                        NavigationPropertyPath="_Peso"
+                                        Property="NavigationProperty" />
+                                    <PropertyValue Property="InsertRestrictions">
+                                        <Record>
+                                            <PropertyValue
+                                                Bool="true"
+                                                Property="Insertable" />
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue
+                            Bool="false"
+                            Property="Searchable" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="RequiredProperties">
+                            <Collection>
+                                <PropertyPath>IdInspeccion</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue
+                            Bool="false"
+                            Property="Deletable" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue
+                            Bool="false"
+                            Property="Updatable" />
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue
+                                    Bool="true"
+                                    Property="SelectSupported" />
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__core.OptimisticConcurrency">
+                    <Collection />
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.HojasInspeccionType/_Defecto">
+                <Annotation Term="SAP__common.Composition" />
+            </Annotations>
+            <Annotations Target="SAP__self.HojasInspeccionType/_Desviacion">
+                <Annotation Term="SAP__common.Composition" />
+            </Annotations>
+            <Annotations Target="SAP__self.HojasInspeccionType/_Empaque">
+                <Annotation Term="SAP__common.Composition" />
+            </Annotations>
+            <Annotations Target="SAP__self.HojasInspeccionType/_Espesor">
+                <Annotation Term="SAP__common.Composition" />
+            </Annotations>
+            <Annotations Target="SAP__self.HojasInspeccionType/_NoConforme">
+                <Annotation Term="SAP__common.Composition" />
+            </Annotations>
+            <Annotations Target="SAP__self.HojasInspeccionType/_Peso">
+                <Annotation Term="SAP__common.Composition" />
+            </Annotations>
+            <Annotations Target="SAP__self.HojasInspeccionType">
+                <Annotation
+                    String="PROYECCION PARA ZI_HOJA_DE_INSPECCION"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    Path="SAP__Messages"
+                    Term="SAP__common.Messages" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrderStatusType/ManufacturingOrder">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Orden de producción"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Ord.prod."
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="ID de orden de producción"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrderStatusType/StatusCode">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Estado"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Est."
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Estado individual de un objeto"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrderStatusType/StatusObject">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Nº objeto"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Número de objeto"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrderStatusType/StatusProfile">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Esquema de status"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Per.est."
+                    Term="SAP__common.Heading" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrderStatusType/StatusIsInactive">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Status inactivo"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="I"
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Indicador: Status inactivo"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrderStatusType/ManufacturingOrderCategory">
+                <Annotation Term="SAP__common.IsDigitSequence" />
+                <Annotation
+                    String="Tipo de orden"
+                    Term="SAP__common.Label" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrderStatusType">
+                <Annotation
+                    String="Proyección para ZI_MFORDSTATUS"
+                    Term="SAP__common.Label" />
+            </Annotations>
+            <Annotations Target="SAP__self.Container/OrderStatus">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue
+                            Bool="false"
+                            Property="Searchable" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue
+                            Bool="false"
+                            Property="Insertable" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue
+                            Bool="false"
+                            Property="Deletable" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue
+                            Bool="false"
+                            Property="Updatable" />
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue
+                                    Bool="true"
+                                    Property="SelectSupported" />
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__core.OptimisticConcurrency">
+                    <Collection />
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.PesoType/IdMedicionPeso">
+                <Annotation Term="SAP__core.Computed" />
+                <Annotation Term="SAP__common.IsDigitSequence" />
+            </Annotations>
+            <Annotations Target="SAP__self.PesoType/IdInspeccion">
+                <Annotation Term="SAP__core.Computed" />
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="ID Inspección"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="ID Inspeccion"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.PesoType/CreatedBy">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Autor"
+                    Term="SAP__common.Label" />
+            </Annotations>
+            <Annotations Target="SAP__self.PesoType/ChangedBy">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Autor modificación"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Aut.modif."
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Autor de la última modificación"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.PesoType">
+                <Annotation
+                    String="PROYECCION PARA ZI_PESO"
+                    Term="SAP__common.Label" />
+            </Annotations>
+            <Annotations Target="SAP__self.Container/Peso">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue
+                            Bool="false"
+                            Property="Searchable" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue
+                            Bool="false"
+                            Property="Insertable" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue
+                            Bool="false"
+                            Property="Deletable" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue
+                            Bool="false"
+                            Property="Updatable" />
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue
+                                    Bool="true"
+                                    Property="SelectSupported" />
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__core.OptimisticConcurrency">
+                    <Collection />
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.ComponentCharacteristicsType/ManufacturingOrder">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Orden de producción"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Ord.prod."
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="ID de orden de producción"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.ComponentCharacteristicsType/ReservationItem">
+                <Annotation Term="SAP__common.IsDigitSequence" />
+                <Annotation
+                    String="Posición de reserva"
+                    Term="SAP__common.Label" />
+            </Annotations>
+            <Annotations Target="SAP__self.ComponentCharacteristicsType/Characteristic">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Nombre característ."
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Nombre caract."
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Nombre de característica"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.ComponentCharacteristicsType/Material">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Material"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Número de material"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.ComponentCharacteristicsType/Batch">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Lote"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Número de lote"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.ComponentCharacteristicsType/Plant">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Centro"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Ce."
+                    Term="SAP__common.Heading" />
+            </Annotations>
+            <Annotations Target="SAP__self.ComponentCharacteristicsType/Class">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Clase"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="N° de clase"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.ComponentCharacteristicsType/ClfnObjectInternalID">
+                <Annotation Term="SAP__common.IsDigitSequence" />
+                <Annotation
+                    String="Nº objeto interno"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Nº objeto"
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Número interno objeto: Clasificación lotes"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.ComponentCharacteristicsType/ClassInternalID">
+                <Annotation Term="SAP__common.IsDigitSequence" />
+                <Annotation
+                    String="Nº interno clase"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Nº int.cl."
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Número de clase interno"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.ComponentCharacteristicsType/CharcInternalID">
+                <Annotation Term="SAP__common.IsDigitSequence" />
+                <Annotation
+                    String="ID de característica interna"
+                    Term="SAP__common.Label" />
+            </Annotations>
+            <Annotations Target="SAP__self.ComponentCharacteristicsType">
+                <Annotation
+                    String="Proyección para ZI_PRODORD_COMP_CHARC"
+                    Term="SAP__common.Label" />
+            </Annotations>
+            <Annotations Target="SAP__self.Container/ComponentCharacteristics">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue
+                            Bool="false"
+                            Property="Searchable" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue
+                            Bool="false"
+                            Property="Insertable" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue
+                            Bool="false"
+                            Property="Deletable" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue
+                            Bool="false"
+                            Property="Updatable" />
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue
+                                    Bool="true"
+                                    Property="SelectSupported" />
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__core.OptimisticConcurrency">
+                    <Collection />
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.EmpaqueType/IdEmpaque">
+                <Annotation Term="SAP__core.Computed" />
+                <Annotation Term="SAP__common.IsDigitSequence" />
+            </Annotations>
+            <Annotations Target="SAP__self.EmpaqueType/IdInspeccion">
+                <Annotation Term="SAP__core.Computed" />
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="ID Inspección"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="ID Inspeccion"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.EmpaqueType/CantidadTarima">
+                <Annotation Term="SAP__common.IsDigitSequence" />
+            </Annotations>
+            <Annotations Target="SAP__self.EmpaqueType/CreatedBy">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Autor"
+                    Term="SAP__common.Label" />
+            </Annotations>
+            <Annotations Target="SAP__self.EmpaqueType/ChangedBy">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Autor modificación"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Aut.modif."
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Autor de la última modificación"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.EmpaqueType">
+                <Annotation
+                    String="PROYECCION PARA ZI_EMPAQUE"
+                    Term="SAP__common.Label" />
+            </Annotations>
+            <Annotations Target="SAP__self.Container/Empaque">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue
+                            Bool="false"
+                            Property="Searchable" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue
+                            Bool="false"
+                            Property="Insertable" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue
+                            Bool="false"
+                            Property="Deletable" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue
+                            Bool="false"
+                            Property="Updatable" />
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue
+                                    Bool="true"
+                                    Property="SelectSupported" />
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__core.OptimisticConcurrency">
+                    <Collection />
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.DesviacionType/IdDesviacion">
+                <Annotation Term="SAP__core.Computed" />
+                <Annotation Term="SAP__common.IsDigitSequence" />
+            </Annotations>
+            <Annotations Target="SAP__self.DesviacionType/IdInspeccion">
+                <Annotation Term="SAP__core.Computed" />
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="ID Inspección"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="ID Inspeccion"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.DesviacionType/CreatedBy">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Autor"
+                    Term="SAP__common.Label" />
+            </Annotations>
+            <Annotations Target="SAP__self.DesviacionType/ChangedBy">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Autor modificación"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Aut.modif."
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Autor de la última modificación"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.DesviacionType">
+                <Annotation
+                    String="PROYECCION PARA ZI_DESVIACION"
+                    Term="SAP__common.Label" />
+            </Annotations>
+            <Annotations Target="SAP__self.Container/Desviacion">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue
+                            Bool="false"
+                            Property="Searchable" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue
+                            Bool="false"
+                            Property="Insertable" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue
+                            Bool="false"
+                            Property="Deletable" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue
+                            Bool="false"
+                            Property="Updatable" />
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue
+                                    Bool="true"
+                                    Property="SelectSupported" />
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__core.OptimisticConcurrency">
+                    <Collection />
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.DefectoType/IdDefecto">
+                <Annotation Term="SAP__core.Computed" />
+                <Annotation Term="SAP__common.IsDigitSequence" />
+            </Annotations>
+            <Annotations Target="SAP__self.DefectoType/IdInspeccion">
+                <Annotation Term="SAP__core.Computed" />
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="ID Inspección"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="ID Inspeccion"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.DefectoType/CreatedBy">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Autor"
+                    Term="SAP__common.Label" />
+            </Annotations>
+            <Annotations Target="SAP__self.DefectoType/ChangedBy">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation
+                    String="Autor modificación"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Aut.modif."
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Autor de la última modificación"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.DefectoType">
+                <Annotation
+                    String="PROYECCION PARA ZI_DEFECTO"
+                    Term="SAP__common.Label" />
+            </Annotations>
+            <Annotations Target="SAP__self.Container/Defecto">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue
+                            Bool="false"
+                            Property="Searchable" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue
+                            Bool="false"
+                            Property="Insertable" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue
+                            Bool="false"
+                            Property="Deletable" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue
+                            Bool="false"
+                            Property="Updatable" />
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue
+                                    Bool="true"
+                                    Property="SelectSupported" />
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__core.OptimisticConcurrency">
+                    <Collection />
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.ProductNoConformeType/CreatedOn">
+                <Annotation
+                    String="Fecha de creación"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Fe.creac."
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Fecha y hora de creación"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.ProductNoConformeType/ChangedOn">
+                <Annotation
+                    String="Fecha modificación"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Fecha mod."
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Fecha y hora de última modificación"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.AnchoType/CreatedOn">
+                <Annotation
+                    String="Fecha de creación"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Fe.creac."
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Fecha y hora de creación"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.AnchoType/ChangedOn">
+                <Annotation
+                    String="Fecha modificación"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Fecha mod."
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Fecha y hora de última modificación"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/OrderDescription">
+                <Annotation
+                    String="Descripción de orden"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Descripción de la orden"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/OrderHasLongText">
+                <Annotation
+                    String="Existe texto explic."
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="TE"
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Indicador &quot;Existe texto explicativo&quot;"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/LongTextLanguageCode">
+                <Annotation
+                    String="Idioma de texto explicativo"
+                    Term="SAP__common.Label" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/IsMarkedForDeletion">
+                <Annotation
+                    String="Petición de borrado"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="PB"
+                    Term="SAP__common.Heading" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/IsCompletelyDelivered">
+                <Annotation
+                    String="Entrega completa"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="EnC"
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Indicador de &quot;Entrega completa&quot;"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/CreationDate">
+                <Annotation
+                    String="Fecha creación orden"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Fe.creac."
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Fecha de creación de orden"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/CreationTime">
+                <Annotation
+                    String="Hora creación orden"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Hora de creación de orden"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/LastChangeDate">
+                <Annotation
+                    String="Fecha modific."
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Fe.modif."
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Fecha de modificación del maestro de orden"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/LastChangeTime">
+                <Annotation
+                    String="Hora de modificación"
+                    Term="SAP__common.Label" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/BOOExplosionDate">
+                <Annotation
+                    String="Fecha de explosión"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Fecha de explosión de hoja de ruta"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/BOMExplosionDate">
+                <Annotation
+                    String="Fe.expl.lista mat."
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Fecha explosión lista de materiales/ hoja de ruta"
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Fecha de explosión p.lista materiales y hoja de ruta"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/PlannedStartDate">
+                <Annotation
+                    String="Fecha inicio planif."
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Fecha de inicio de planificación de orden de producción"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/PlannedStartTime">
+                <Annotation
+                    String="Hora ini.planif."
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Hora de inicio planificada de orden de producción"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/PlannedEndDate">
+                <Annotation
+                    String="Fecha de fin planif."
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Fecha de fin planificada de orden de producción"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/PlannedEndTime">
+                <Annotation
+                    String="Hora fin planif."
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Hora de fin planificada de orden de producción"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/PlannedReleaseDate">
+                <Annotation
+                    String="Fe.liberación plan"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Fecha de liberación planificada de orden de producción"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/ScheduledBasicStartDate">
+                <Annotation
+                    String="Fe.inicio programada"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Fecha de inicio programada de orden de producción"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/ScheduledBasicStartTime">
+                <Annotation
+                    String="Hora ini.programada"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Hora de inicio programada de orden de producción"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/ScheduledBasicEndDate">
+                <Annotation
+                    String="Fecha fin programada"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Fecha de fin programada de orden de producción"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/ScheduledBasicEndTime">
+                <Annotation
+                    String="Hora fin programada"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Hora de fin programada de orden de producción"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/ScheduledReleaseDate">
+                <Annotation
+                    String="Fecha de liberación programada"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Fecha de liberación programada de orden de producción"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/ActualStartDate">
+                <Annotation
+                    String="Fecha de inicio real"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Fecha de inicio real de orden de producción"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/ActualStartTime">
+                <Annotation
+                    String="Hora del inicio real"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Hora de inicio real de orden de producción"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/ActualEndDate">
+                <Annotation
+                    String="Fecha de fin real"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Fecha de fin real de orden de producción"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/ActualReleasedDate">
+                <Annotation
+                    String="Fe.liberac.real"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Fecha de liberación real de orden de producción"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/ConfirmedEndDate">
+                <Annotation
+                    String="Fe.fin confirmada"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Fecha de fin confirmada de orden de producción"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/ConfirmedEndTime">
+                <Annotation
+                    String="Hora fin confirmada"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Hora de fin confirmada de orden de producción"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/TechnicalCompletionDate">
+                <Annotation
+                    String="Cierre técnico"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Cierre tc."
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Fecha de cierre técnico"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrdenProduccionType/ActualDeliveryDate">
+                <Annotation
+                    String="Fecha entrega real"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Fecha de entrega/final real"
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Fecha de entrega/final real"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.EspesorType/CreatedOn">
+                <Annotation
+                    String="Fecha de creación"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Fe.creac."
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Fecha y hora de creación"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.EspesorType/ChangedOn">
+                <Annotation
+                    String="Fecha modificación"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Fecha mod."
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Fecha y hora de última modificación"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.HojasInspeccionType/LastChangedOn">
+                <Annotation
+                    String="Fecha modificación"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Fecha mod."
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Fecha y hora de última modificación"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.HojasInspeccionType/CreatedOn">
+                <Annotation
+                    String="Fecha de creación"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Fe.creac."
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Fecha y hora de creación"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrderStatusType/ShortName">
+                <Annotation
+                    String="Estado"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Est."
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Estado individual de un objeto (forma breve)"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrderStatusType/IsUserStatus">
+                <Annotation
+                    String="Es stat.usuar."
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Es estado de usuario"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.OrderStatusType/StatusIsActive">
+                <Annotation
+                    String="Status activo"
+                    Term="SAP__common.Label" />
+            </Annotations>
+            <Annotations Target="SAP__self.PesoType/CreatedOn">
+                <Annotation
+                    String="Fecha de creación"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Fe.creac."
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Fecha y hora de creación"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.PesoType/ChangedOn">
+                <Annotation
+                    String="Fecha modificación"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Fecha mod."
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Fecha y hora de última modificación"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.ComponentCharacteristicsType/CharcDescription">
+                <Annotation
+                    String="Descripción de la característica"
+                    Term="SAP__common.Label" />
+            </Annotations>
+            <Annotations Target="SAP__self.EmpaqueType/Vci">
+                <Annotation
+                    String="Valor verdadero"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Val.verdadero"
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Valor verdadero: Verdadero/Falso"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.EmpaqueType/CreatedOn">
+                <Annotation
+                    String="Fecha de creación"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Fe.creac."
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Fecha y hora de creación"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.EmpaqueType/ChangedOn">
+                <Annotation
+                    String="Fecha modificación"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Fecha mod."
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Fecha y hora de última modificación"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.DesviacionType/Aceptada">
+                <Annotation
+                    String="Valor verdadero"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Val.verdadero"
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Valor verdadero: Verdadero/Falso"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.DesviacionType/CreatedOn">
+                <Annotation
+                    String="Fecha de creación"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Fe.creac."
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Fecha y hora de creación"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.DesviacionType/ChangedOn">
+                <Annotation
+                    String="Fecha modificación"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Fecha mod."
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Fecha y hora de última modificación"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.DefectoType/CreatedOn">
+                <Annotation
+                    String="Fecha de creación"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Fe.creac."
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Fecha y hora de creación"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+            <Annotations Target="SAP__self.DefectoType/ChangedOn">
+                <Annotation
+                    String="Fecha modificación"
+                    Term="SAP__common.Label" />
+                <Annotation
+                    String="Fecha mod."
+                    Term="SAP__common.Heading" />
+                <Annotation
+                    String="Fecha y hora de última modificación"
+                    Term="SAP__common.QuickInfo" />
+            </Annotations>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

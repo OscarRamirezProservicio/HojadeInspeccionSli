@@ -1,0 +1,24 @@
+<resources  xmlns:tools="http://schemas.android.com/tools"
+             tools:ignore="MissingTranslation" >
+    <string name="application_name">Hoja de Inspeccion Sli</string>
+    <string name="eset_ancho">Ancho</string>
+    <string name="eset_ancho_single">AnchoType</string>
+    <string name="eset_defecto">Defecto</string>
+    <string name="eset_defecto_single">DefectoType</string>
+    <string name="eset_desviacion">Desviacion</string>
+    <string name="eset_desviacion_single">DesviacionType</string>
+    <string name="eset_empaque">Empaque</string>
+    <string name="eset_empaque_single">EmpaqueType</string>
+    <string name="eset_espesor">Espesor</string>
+    <string name="eset_espesor_single">EspesorType</string>
+    <string name="eset_hojasinspeccion">HojasInspeccion</string>
+    <string name="eset_hojasinspeccion_single">HojasInspeccionType</string>
+    <string name="eset_ordenproduccion">OrdenProduccion</string>
+    <string name="eset_ordenproduccion_single">OrdenProduccionType</string>
+    <string name="eset_peso">Peso</string>
+    <string name="eset_peso_single">PesoType</string>
+    <string name="eset_productnoconforme">ProductNoConforme</string>
+    <string name="eset_productnoconforme_single">ProductNoConformeType</string>
+    <string name="complex_type_sapmessage">SAPMessage</string>
+    <string name="complex_type_sapmessage_single">SAPMessage</string>
+</resources>

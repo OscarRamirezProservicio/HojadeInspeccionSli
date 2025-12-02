@@ -1,0 +1,21 @@
+{
+  "__comment": "When modifying this file, you need to reset or reinstall all current client installations",
+  "auth": [{
+    "type": "oauth2",
+    "config": {
+      "oauth2.clients": [
+        {
+          "clientID": "a0d333b6-656f-4353-a799-70fc3aff2cd6",
+          "redirectURL": "https://mobile-services-l19n76ec-dev-hojasinspsw.cfapps.us10-001.hana.ondemand.com",
+          "grantType": "authorization_code"
+        }
+      ],
+      "oauth2.tokenEndpoint": "https://mobile-services-l19n76ec-dev-hojasinspsw.cfapps.us10-001.hana.ondemand.com/oauth2/api/v1/token",
+      "oauth2.authorizationEndpoint": "https://mobile-services-l19n76ec-dev-hojasinspsw.cfapps.us10-001.hana.ondemand.com/oauth2/api/v1/authorize"
+    },
+    "requireOtp": false
+  }],
+  "ServiceUrl": "https://mobile-services-l19n76ec-dev-hojasinspsw.cfapps.us10-001.hana.ondemand.com",
+  "appID": "HojasInspSW",
+  "multiUser": false
+}
